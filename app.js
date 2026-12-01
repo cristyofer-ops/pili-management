@@ -1,7 +1,7 @@
 'use strict';
 /* PILI Management — versão para celular (instala pela Tela de Início).
    Conversa com o mesmo serviço do Google que o aplicativo do computador. */
-const VERSAO_APP = '1.0.0';
+const VERSAO_APP = '1.0.1';
 
 /* ================= utilidades ================= */
 const $ = (s, el = document) => el.querySelector(s);
@@ -437,7 +437,7 @@ function abrirFormulario(item, quando) {
     <h2>${novo ? 'Novo agendamento' : 'Editar agendamento'}</h2>
     <div class="campo" style="margin-top:12px"><label>Produto</label><div class="escolhaProd">${prods.map((p) => `<button type="button" data-prod="${p.id}" style="--cor:${p.cor}" class="${base.produto === p.id ? 'ativo' : ''}"><i style="background:${p.cor}"></i>${esc(p.nome)}</button>`).join('')}</div></div>
     <div class="campo"><label>Nome do cliente</label><input class="entrada" id="fCliente" value="${esc(base.cliente)}" placeholder="Ex.: João Silva"></div>
-    ${E.servico >= 2 ? `<div class="campo"><label>WhatsApp do cliente</label><input class="entrada" id="fWhats" type="tel" value="${esc(fmtWhats(base.whatsapp))}" placeholder="(11) 99999-0000"><div class="dica">Obrigatório para finalizar. Fora do Brasil: comece com + e o código do país.</div></div>` : ''}
+    ${E.servico >= 2 ? `<div class="campo"><label>WhatsApp do cliente</label><input class="entrada" id="fWhats" type="tel" value="${esc(fmtWhats(base.whatsapp))}" placeholder="(11) 99999-0000"><div class="dica">Obrigatório: a confirmação e a pesquisa vão para ele. Fora do Brasil: comece com + e o código do país.</div></div>` : ''}
     <div class="campo"><label>Contato (outro)</label><input class="entrada" id="fContato" value="${esc(base.contato)}" placeholder="Discord, Instagram, e-mail…"></div>
     <div class="campo"><label>Quem vai instalar</label><select class="entrada" id="fPessoa">${pessoas.map((p) => `<option value="${p.id}" ${base.funcionario === p.id ? 'selected' : ''}>${esc(p.nome)}${p.id === eu().id ? ' (você)' : ''}</option>`).join('')}</select></div>
     <div class="campo"><label>Dia</label><input class="entrada" type="date" id="fData" value="${fmtDataCampo(ini)}"></div>
@@ -479,7 +479,7 @@ function abrirFormulario(item, quando) {
     if (!dados.produto) return erro('Escolha o produto.');
     if (!dados.cliente) return erro('Digite o nome do cliente.');
     if (isNaN(a) || isNaN(b)) return erro('Confira o dia e os horários.');
-    if (dados.status === 'finalizado' && E.servico >= 2 && !whatsValido(dados.whatsapp)) { $('#fWhats', f)?.classList.add('faltando'); return erro('Para marcar como Finalizado, preencha o WhatsApp do cliente com DDD.'); }
+    if ((novo || dados.status === 'finalizado') && E.servico >= 2 && !whatsValido(dados.whatsapp)) { $('#fWhats', f)?.classList.add('faltando'); return erro(novo ? 'Preencha o WhatsApp do cliente com DDD. A confirmação do agendamento vai para esse número.' : 'Para marcar como Finalizado, preencha o WhatsApp do cliente com DDD.'); }
     const bt = $('#fSalvar', f); bt.disabled = true; bt.textContent = 'Salvando…';
     try {
       const r = await api('salvar', dados);

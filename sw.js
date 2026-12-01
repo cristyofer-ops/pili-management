@@ -1,5 +1,5 @@
 // Guarda as telas do app no celular para abrir rápido (os dados sempre vêm do serviço do Google).
-const VERSAO = 'pm-celular-1.0.0';
+const VERSAO = 'pm-celular-1.0.1';
 const ARQUIVOS = ['./', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png'];
 
 self.addEventListener('install', (e) => {
